@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>StudentTask</title>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+        :root{
+          --bg:#f7f8fc; --sidebar:#1e1e2e; --sidebar-hover:#2a2a3e;
+          --accent:#6c63ff; --accent-light:#ede9ff; --text:#1a1a2e; --muted:#8888aa;
+          --border:#e4e4f0; --danger:#ff4d4d; --success:#00c48c; --warn:#ffaa00;
+          --HIGH:#ff4d4d; --MEDIUM:#ffaa00; --LOW:#00c48c;
+        }
+        body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;height:100vh;overflow:hidden;}
+        .hidden{display:none !important;}
+
+        /* ===== LANDING PAGE ===== */
+        #landingPage{height:100vh;overflow-y:auto;background:linear-gradient(180deg,#1e1e2e 0%, #232340 100%);}
+        .nav{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 3rem;}
+        .nav h1{color:white;font-size:1.3rem;}
+        .nav h1 span{color:var(--accent);}
+        .nav button{padding:0.55rem 1.4rem;background:var(--accent);color:white;border:none;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;}
+        .nav button:hover{opacity:0.9;}
+
+        .hero{text-align:center;padding:5rem 2rem 6rem;max-width:800px;margin:0 auto;}
+        .hero h2{color:white;font-size:2.6rem;font-weight:800;line-height:1.2;margin-bottom:1.25rem;}
+        .hero h2 span{color:var(--accent);}
+        .hero p{color:#aaaacc;font-size:1.05rem;max-width:560px;margin:0 auto 2rem;line-height:1.6;}
+        .hero-buttons{display:flex;gap:1rem;justify-content:center;}
+        .btn-hero-primary{padding:0.8rem 1.8rem;background:var(--accent);color:white;border:none;border-radius:10px;font-size:0.95rem;font-weight:600;cursor:pointer;}
+        .btn-hero-secondary{padding:0.8rem 1.8rem;background:transparent;color:white;border:1.5px solid #3a3a5e;border-radius:10px;font-size:0.95rem;font-weight:600;cursor:pointer;}
+        .btn-hero-primary:hover{opacity:0.9;}
+        .btn-hero-secondary:hover{border-color:var(--accent);color:var(--accent);}
+
+        .features{background:white;padding:4rem 3rem;border-radius:32px 32px 0 0;max-width:1100px;margin:0 auto;}
+        .features h3{text-align:center;font-size:1.6rem;margin-bottom:0.5rem;color:var(--text);}
+        .features > p{text-align:center;color:var(--muted);margin-bottom:3rem;}
+        .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;}
+        .feature-card{padding:1.5rem;border-radius:14px;background:var(--bg);border:1px solid var(--border);}
+        .feature-card .icon{font-size:1.8rem;margin-bottom:0.75rem;}
+        .feature-card h4{font-size:1rem;margin-bottom:0.4rem;}
+        .feature-card p{font-size:0.85rem;color:var(--muted);line-height:1.5;}
+
+        .footer-note{text-align:center;color:var(--muted);font-size:0.8rem;padding:2rem;}
+
+        /* ===== AUTH PAGE ===== */
+        #authPage{height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1e1e2e 0%,#2a2a4e 100%);}
+        .auth-box{background:white;border-radius:16px;padding:2.5rem;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,0.3);position:relative;}
+        .back-link{position:absolute;top:1.25rem;left:1.5rem;font-size:0.8rem;color:var(--muted);cursor:pointer;}
+        .back-link:hover{color:var(--accent);}
+        .auth-box h1{font-size:1.6rem;margin:1.5rem 0 0.25rem;}
+        .auth-box h1 span{color:var(--accent);}
+        .auth-box>p.sub{color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;}
+        .role-tabs{display:flex;gap:0;margin-bottom:1.25rem;background:var(--bg);border-radius:8px;padding:4px;}
+        .role-tab{flex:1;padding:0.55rem;text-align:center;font-size:0.82rem;cursor:pointer;border-radius:6px;color:var(--muted);transition:all 0.2s;font-weight:600;}
+        .role-tab.active{background:white;color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+        .auth-tabs{display:flex;gap:0;margin-bottom:1.5rem;background:var(--bg);border-radius:8px;padding:4px;}
+        .auth-tab{flex:1;padding:0.5rem;text-align:center;font-size:0.85rem;cursor:pointer;border-radius:6px;color:var(--muted);transition:all 0.2s;}
+        .auth-tab.active{background:white;color:var(--accent);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,0.1);}
+        .form-group{margin-bottom:1rem;}
+        .form-group label{display:block;font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.5px;}
+        .form-group input{width:100%;padding:0.7rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;outline:none;color:var(--text);}
+        .form-group input:focus{border-color:var(--accent);}
+        .auth-error{color:var(--danger);font-size:0.8rem;margin-bottom:0.75rem;min-height:1rem;}
+        .btn-primary{width:100%;padding:0.75rem;background:var(--accent);color:white;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;}
+        .btn-primary:hover{opacity:0.9;}
+        .demo-hint{background:var(--accent-light);color:var(--accent);font-size:0.75rem;padding:0.6rem 0.8rem;border-radius:8px;margin-top:1rem;line-height:1.5;}
+
+        /* ===== APP LAYOUT ===== */
+        .layout{display:flex;height:100vh;width:100%;}
+        .sidebar{width:260px;min-width:260px;background:var(--sidebar);display:flex;flex-direction:column;padding:1.5rem 1rem;gap:0.5rem;overflow-y:auto;}
+        .sidebar-header{padding:0 0.5rem 1.25rem;border-bottom:1px solid #2e2e4e;margin-bottom:0.5rem;}
+        .sidebar-header h2{color:white;font-size:1.15rem;}
+        .sidebar-header h2 span{color:var(--accent);}
+        .sidebar-header p{color:var(--muted);font-size:0.75rem;margin-top:0.25rem;}
+        .sidebar-label{font-size:0.65rem;text-transform:uppercase;letter-spacing:1.5px;color:#5a5a7e;padding:0 0.5rem;margin-top:0.5rem;}
+        .search-box{margin:0.5rem 0;}
+        .search-box input{width:100%;background:#2a2a3e;border:1px solid #3a3a5e;border-radius:7px;padding:0.55rem 0.8rem;color:white;font-size:0.85rem;outline:none;}
+        .search-box input::placeholder{color:#555577;}
+        .search-box input:focus{border-color:var(--accent);}
+        .student-item{display:flex;align-items:center;gap:0.6rem;padding:0.65rem 0.75rem;border-radius:8px;cursor:pointer;transition:background 0.15s;color:#aaaacc;font-size:0.88rem;}
+        .student-item:hover{background:var(--sidebar-hover);color:white;}
+        .student-item.active{background:var(--accent);color:white;}
+        .student-item .avatar{width:28px;height:28px;border-radius:50%;background:#3a3a5e;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;color:white;}
+        .student-item.active .avatar{background:rgba(255,255,255,0.25);}
+        .student-name{flex:1;}
+        .pending-badge{background:var(--accent);color:white;font-size:0.65rem;padding:2px 6px;border-radius:20px;font-weight:700;}
+        .student-item.active .pending-badge{background:rgba(255,255,255,0.3);}
+        .sidebar-bottom{margin-top:auto;padding-top:1rem;border-top:1px solid #2e2e4e;}
+        .add-student-form{display:flex;flex-direction:column;gap:0.5rem;}
+        .sidebar input{background:#2a2a3e;border:1px solid #3a3a5e;border-radius:7px;padding:0.55rem 0.8rem;color:white;font-size:0.85rem;outline:none;}
+        .sidebar input::placeholder{color:#555577;}
+        .sidebar input:focus{border-color:var(--accent);}
+        .btn-sidebar{padding:0.55rem;background:var(--accent);color:white;border:none;border-radius:7px;font-size:0.8rem;cursor:pointer;font-weight:600;}
+        .btn-sidebar:hover{opacity:0.85;}
+        .btn-logout{padding:0.55rem;background:transparent;color:#666688;border:1px solid #2e2e4e;border-radius:7px;font-size:0.8rem;cursor:pointer;margin-top:0.5rem;width:100%;}
+        .btn-logout:hover{border-color:var(--danger);color:var(--danger);}
+
+        .main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+        .topbar{background:white;border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+        .topbar h3{font-size:1.1rem;}
+        .topbar span{font-size:0.8rem;color:var(--muted);}
+        .content{flex:1;overflow-y:auto;padding:2rem;}
+
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;}
+        .stat-card{background:white;border-radius:12px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+        .stat-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;}
+        .stat-value{font-size:1.9rem;font-weight:700;margin-top:0.25rem;}
+        .stat-value.accent{color:var(--accent);} .stat-value.success{color:var(--success);}
+        .stat-value.warn{color:var(--warn);} .stat-value.danger{color:var(--danger);}
+
+        .due-today-card{background:#fff8e8;border:1px solid #ffe6a8;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;}
+        .due-today-card h4{font-size:0.85rem;color:#a87800;margin-bottom:0.75rem;}
+        .due-today-item{display:flex;justify-content:space-between;padding:0.4rem 0;font-size:0.85rem;color:#705800;border-bottom:1px solid #ffefc4;}
+        .due-today-item:last-child{border-bottom:none;}
+
+        .add-task-card{background:white;border-radius:12px;padding:1.25rem;margin-bottom:1.5rem;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+        .add-task-card h4{font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:1rem;}
+        .task-form{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.6rem;}
+        .task-form input,.task-form select,.task-form textarea{padding:0.6rem 0.85rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.85rem;outline:none;color:var(--text);background:white;}
+        .task-form input:focus,.task-form select:focus,.task-form textarea:focus{border-color:var(--accent);}
+        .task-form input[type="text"]{flex:2;min-width:160px;}
+        .task-form input[type="date"]{flex:1;min-width:130px;}
+        .task-form textarea{width:100%;resize:vertical;min-height:50px;font-family:inherit;}
+        .btn-add{padding:0.6rem 1.2rem;background:var(--accent);color:white;border:none;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+        .btn-add:hover{opacity:0.9;}
+
+        .filter-row{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;}
+        .filter-btn{padding:0.35rem 0.9rem;border-radius:20px;border:1.5px solid var(--border);background:white;color:var(--muted);font-size:0.75rem;cursor:pointer;}
+        .filter-btn:hover{border-color:var(--accent);color:var(--accent);}
+        .filter-btn.active{background:var(--accent);color:white;border-color:var(--accent);}
+
+        .task-list{display:flex;flex-direction:column;gap:0.6rem;}
+        .task-card{background:white;border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:1rem;box-shadow:0 1px 4px rgba(0,0,0,0.05);border-left:4px solid var(--border);}
+        .task-card.priority-HIGH{border-left-color:var(--HIGH);} .task-card.priority-MEDIUM{border-left-color:var(--MEDIUM);} .task-card.priority-LOW{border-left-color:var(--LOW);}
+        .task-card.is-done{opacity:0.6;}
+        .task-info{flex:1;}
+        .task-title{font-size:0.9rem;font-weight:600;}
+        .task-card.is-done .task-title{text-decoration:line-through;color:var(--muted);}
+        .task-desc{font-size:0.8rem;color:var(--muted);margin-top:0.2rem;}
+        .task-meta{display:flex;gap:0.4rem;margin-top:0.4rem;flex-wrap:wrap;align-items:center;}
+        .tag{font-size:0.62rem;padding:2px 8px;border-radius:20px;font-weight:600;}
+        .tag-HIGH{background:#ffe5e5;color:var(--HIGH);} .tag-MEDIUM{background:#fff4e0;color:var(--MEDIUM);} .tag-LOW{background:#e0faf2;color:var(--LOW);}
+        .tag-done{background:#e0faf2;color:var(--LOW);} .tag-overdue{background:#ffe5e5;color:var(--HIGH);} .tag-due{background:var(--accent-light);color:var(--accent);font-weight:400;}
+        .tag-subject{background:#eef1ff;color:#4040aa;}
+        .task-actions{display:flex;gap:0.4rem;flex-shrink:0;flex-wrap:wrap;}
+        .btn-done{padding:0.35rem 0.8rem;background:var(--success);color:white;border:none;border-radius:6px;font-size:0.72rem;cursor:pointer;font-weight:600;}
+        .btn-del{padding:0.35rem 0.8rem;background:#fff0f0;color:var(--danger);border:1px solid #ffd4d4;border-radius:6px;font-size:0.72rem;cursor:pointer;font-weight:600;}
+        .btn-del:hover{background:var(--danger);color:white;}
+        .btn-view{padding:0.35rem 0.8rem;background:var(--accent-light);color:var(--accent);border:none;border-radius:6px;font-size:0.72rem;cursor:pointer;font-weight:600;}
+
+        .empty{text-align:center;padding:3rem;color:var(--muted);font-size:0.85rem;background:white;border-radius:12px;}
+        .no-selection{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--muted);gap:0.5rem;font-size:0.9rem;}
+        .no-selection span{font-size:3rem;}
+        .msg{font-size:0.75rem;color:var(--success);margin-top:0.5rem;min-height:1rem;}
+        .msg.err{color:var(--danger);}
+
+        /* Submission box for student */
+        .submit-box{background:white;border-radius:10px;padding:1rem 1.25rem;margin-top:0.6rem;}
+        .submit-box textarea{width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.85rem;font-family:inherit;resize:vertical;min-height:60px;outline:none;}
+        .submit-box textarea:focus{border-color:var(--accent);}
+        .feedback-box{background:var(--accent-light);border-radius:8px;padding:0.75rem;margin-top:0.6rem;font-size:0.82rem;}
+        .feedback-box .score{font-weight:700;color:var(--accent);}
+
+        /* Modal for grading */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:100;}
+        .modal-box{background:white;border-radius:14px;padding:1.5rem;width:100%;max-width:450px;}
+        .modal-box h4{margin-bottom:1rem;}
+        .modal-box textarea{width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.85rem;font-family:inherit;resize:vertical;min-height:80px;margin-bottom:0.75rem;outline:none;}
+        .modal-box input[type="number"]{width:100%;padding:0.6rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.85rem;margin-bottom:0.75rem;outline:none;}
+        .modal-actions{display:flex;gap:0.5rem;}
+        .modal-actions button{flex:1;padding:0.6rem;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:0.85rem;}
+        .modal-cancel{background:var(--bg);color:var(--muted);}
+        .modal-save{background:var(--accent);color:white;}
+    </style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingPage">
+    <div class="nav">
+        <h1>Student<span>Task</span></h1>
+        <button onclick="showAuth()">Get Started</button>
+    </div>
+    <div class="hero">
+        <h2>Manage assignments, track progress, <span>all in one place.</span></h2>
+        <p>A simple platform for teachers to assign tasks and grade submissions, and for students to stay on top of their deadlines.</p>
+        <div class="hero-buttons">
+            <button class="btn-hero-primary" onclick="showAuth()">Get Started</button>
+            <button class="btn-hero-secondary" onclick="showAuth()">I have an account</button>
+        </div>
+    </div>
+    <div class="features">
+        <h3>Everything you need</h3>
+        <p>Built for classrooms — simple, fast, and organized</p>
+        <div class="feature-grid">
+            <div class="feature-card"><div class="icon">📋</div><h4>Assign Tasks</h4><p>Create tasks with priority, subject, and due dates for each student.</p></div>
+            <div class="feature-card"><div class="icon">📤</div><h4>Submit Work</h4><p>Students submit responses directly against each assignment.</p></div>
+            <div class="feature-card"><div class="icon">✅</div><h4>Grade & Feedback</h4><p>Teachers score submissions and leave written feedback.</p></div>
+            <div class="feature-card"><div class="icon">🔍</div><h4>Search Students</h4><p>Quickly find any student by name from the dashboard.</p></div>
+            <div class="feature-card"><div class="icon">⏰</div><h4>Due Today</h4><p>Never miss a deadline with a dedicated due-today overview.</p></div>
+            <div class="feature-card"><div class="icon">📊</div><h4>Live Stats</h4><p>Track completion rates and overdue tasks at a glance.</p></div>
+        </div>
+    </div>
+    <div class="footer-note">Built with Spring Boot &amp; vanilla JavaScript</div>
+</div>
+
+<!-- AUTH PAGE -->
+<div id="authPage" class="hidden">
+    <div class="auth-box">
+        <div class="back-link" onclick="showLanding()">← Back to home</div>
+        <h1>Student<span>Task</span></h1>
+        <p class="sub">Sign in to continue</p>
+
+        <div class="role-tabs">
+            <div class="role-tab active" onclick="switchRole('TEACHER')">Teacher</div>
+            <div class="role-tab" onclick="switchRole('STUDENT')">Student</div>
+        </div>
+
+        <div class="auth-tabs" id="authTabs">
+            <div class="auth-tab active" onclick="switchTab('login')">Login</div>
+            <div class="auth-tab" onclick="switchTab('signup')">Sign Up</div>
+        </div>
+
+        <div class="auth-error" id="authError"></div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="authUsername" placeholder="Enter username..."/>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="authPassword" placeholder="Enter password..."/>
+        </div>
+
+        <button class="btn-primary" id="authBtn" onclick="handleAuth()">Login</button>
+
+        <div class="demo-hint" id="demoHint">
+            Demo teacher login → <b>mrsmith</b> / <b>password123</b>
+        </div>
+    </div>
+</div>
+
+<!-- TEACHER APP -->
+<div id="teacherApp" class="hidden">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Student<span>Task</span></h2>
+                <p id="teacherLabel">Welcome back</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search students..." oninput="searchStudents()"/>
+            </div>
+
+            <div class="sidebar-label">Students</div>
+            <div id="studentList"></div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-label" style="margin-bottom:0.5rem;">Add Student</div>
+                <div class="add-student-form">
+                    <input type="text" id="newStudentName" placeholder="Full name..."/>
+                    <input type="text" id="newStudentUsername" placeholder="Username..."/>
+                    <input type="text" id="newStudentPassword" placeholder="Password..."/>
+                    <input type="text" id="newStudentClass" placeholder="Class (e.g. Grade 10A)..."/>
+                    <button class="btn-sidebar" onclick="createStudent()">+ Add Student</button>
+                    <div class="msg" id="studentMsg"></div>
+                </div>
+                <button class="btn-logout" onclick="logout()">← Logout</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h3 id="topbarTitle">Dashboard</h3>
+                <span id="topbarSub"></span>
+            </div>
+            <div class="content">
+                <div id="noSelection" class="no-selection"><span>👈</span>Select a student from the sidebar</div>
+
+                <div id="taskPanel" class="hidden">
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-label">Total Tasks</div><div class="stat-value accent" id="statTotal">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value success" id="statDone">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="statPending">0</div></div>
+                        <div class="stat-card"><div class="stat-label">Overdue</div><div class="stat-value danger" id="statOverdue">0</div></div>
+                    </div>
+
+                    <div id="dueTodayBox"></div>
+
+                    <div class="add-task-card">
+                        <h4>New Task</h4>
+                        <div class="task-form">
+                            <input type="text" id="taskTitle" placeholder="Task title..."/>
+                            <select id="taskSubject">
+                                <option value="MATHS">Maths</option><option value="ENGLISH">English</option>
+                                <option value="SCIENCE">Science</option><option value="HISTORY">History</option>
+                                <option value="OTHER" selected>Other</option>
+                            </select>
+                            <select id="taskPriority">
+                                <option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option>
+                            </select>
+                            <input type="date" id="taskDueDate"/>
+                        </div>
+                        <textarea id="taskDescription" placeholder="Task description (optional)..." style="width:100%;margin-bottom:0.6rem;"></textarea>
+                        <button class="btn-add" onclick="addTask()">Add Task</button>
+                        <div class="msg" id="taskMsg"></div>
+                    </div>
+
+                    <div class="filter-row">
+                        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+                        <button class="filter-btn" onclick="setFilter('pending', this)">Pending</button>
+                        <button class="filter-btn" onclick="setFilter('done', this)">Done</button>
+                        <button class="filter-btn" onclick="setFilter('HIGH', this)">🔴 High</button>
+                        <button class="filter-btn" onclick="setFilter('overdue', this)">⚠️ Overdue</button>
+                    </div>
+
+                    <div class="task-list" id="taskList"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- STUDENT APP -->
+<div id="studentApp" class="hidden">
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Student<span>Task</span></h2>
+                <p id="studentLabel">Welcome back</p>
+            </div>
+            <div class="sidebar-label">Navigation</div>
+            <div class="student-item active" style="cursor:default;">📋 My Tasks</div>
+            <div class="sidebar-bottom">
+                <button class="btn-logout" onclick="logout()">← Logout</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h3 id="studentTopbarTitle">My Tasks</h3>
+                <span id="studentTopbarSub"></span>
+            </div>
+            <div class="content">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Total Tasks</div><div class="stat-value accent" id="sStatTotal">0</div></div>
+                    <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value success" id="sStatDone">0</div></div>
+                    <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value" id="sStatPending">0</div></div>
+                    <div class="stat-card"><div class="stat-label">Overdue</div><div class="stat-value danger" id="sStatOverdue">0</div></div>
+                </div>
+
+                <div id="sDueTodayBox"></div>
+
+                <div class="filter-row">
+                    <button class="filter-btn active" onclick="setStudentFilter('all', this)">All</button>
+                    <button class="filter-btn" onclick="setStudentFilter('pending', this)">Pending</button>
+                    <button class="filter-btn" onclick="setStudentFilter('done', this)">Completed</button>
+                    <button class="filter-btn" onclick="setStudentFilter('overdue', this)">⚠️ Overdue</button>
+                </div>
+
+                <div class="task-list" id="studentTaskList"></div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- GRADING MODAL -->
+<div id="gradeModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h4>Grade Submission</h4>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;" id="gradeSubText"></p>
+        <input type="number" id="gradeScore" placeholder="Score (0-100)" min="0" max="100"/>
+        <textarea id="gradeFeedback" placeholder="Write feedback..."></textarea>
+        <div class="modal-actions">
+            <button class="modal-cancel" onclick="closeGradeModal()">Cancel</button>
+            <button class="modal-save" onclick="saveGrade()">Save Grade</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const BASE = 'http://localhost:8080';
+    let token = null, role = null;
+    let currentStudentId = null, currentStudentName = null;
+    let allTasks = [], currentFilter = 'all', studentFilter = 'all';
+    let authMode = 'login', authRole = 'TEACHER';
+    let gradingSubmissionId = null;
+
+    // ---- NAVIGATION ----
+    function showLanding(){ document.getElementById('landingPage').classList.remove('hidden'); document.getElementById('authPage').classList.add('hidden'); }
+    function showAuth(){ document.getElementById('landingPage').classList.add('hidden'); document.getElementById('authPage').classList.remove('hidden'); }
+
+    function switchRole(r){
+      authRole = r;
+      document.querySelectorAll('.role-tab').forEach((t,i)=>t.classList.toggle('active',(r==='TEACHER'&&i===0)||(r==='STUDENT'&&i===1)));
+      document.getElementById('authTabs').style.display = r === 'STUDENT' ? 'none' : 'flex';
+      document.getElementById('demoHint').innerHTML = r === 'TEACHER'
+        ? 'Demo teacher login → <b>mrsmith</b> / <b>password123</b>'
+        : 'Demo student logins → <b>alice / bob / carol / david</b> — password: <b>student123</b>';
+      if (r === 'STUDENT') authMode = 'login';
+      document.getElementById('authBtn').textContent = 'Login';
+    }
+
+    function switchTab(mode){
+      authMode = mode;
+      document.querySelectorAll('.auth-tab').forEach((t,i)=>t.classList.toggle('active',(mode==='login'&&i===0)||(mode==='signup'&&i===1)));
+      document.getElementById('authBtn').textContent = mode === 'login' ? 'Login' : 'Create Account';
+      document.getElementById('authError').textContent = '';
+    }
+
+    async function handleAuth(){
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value.trim();
+      if(!username||!password){ document.getElementById('authError').textContent='Please fill in both fields.'; return; }
+
+      let url;
+      if (authRole === 'TEACHER') url = authMode === 'login' ? '/auth/teacher/login' : '/auth/teacher/signup';
+      else url = '/auth/student/login';
+
+      const res = await fetch(BASE+url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({username,password})});
+      const data = await res.json();
+
+      if(!res.ok){ document.getElementById('authError').textContent = data.error || 'Something went wrong.'; return; }
+
+      if (authRole === 'TEACHER' && authMode === 'signup'){
+        document.getElementById('authError').style.color = '#00c48c';
+        document.getElementById('authError').textContent = 'Account created! Please login.';
+        switchTab('login');
+        return;
+      }
+
+      token = data.token;
+      role = data.role;
+
+      document.getElementById('authPage').classList.add('hidden');
+      document.getElementById('landingPage').classList.add('hidden');
+
+      if (role === 'TEACHER'){
+        document.getElementById('teacherLabel').textContent = 'Logged in as ' + data.username;
+        document.getElementById('teacherApp').classList.remove('hidden');
+        loadStudents();
+      } else {
+        document.getElementById('studentLabel').textContent = data.name + ' · ' + (data.studentClass||'');
+        document.getElementById('studentApp').classList.remove('hidden');
+        loadStudentTasks();
+      }
+    }
+
+    function logout(){
+      token=null; role=null; currentStudentId=null; allTasks=[];
+      document.getElementById('teacherApp').classList.add('hidden');
+      document.getElementById('studentApp').classList.add('hidden');
+      document.getElementById('authUsername').value='';
+      document.getElementById('authPassword').value='';
+      showLanding();
+    }
+
+    function authHeaders(){ return {'Content-Type':'application/json','Authorization':'Bearer '+token}; }
+    function isOverdue(t){ if(!t.dueDate||t.done) return false; return new Date(t.dueDate) < new Date(new Date().toDateString()); }
+    function isDueToday(t){ if(!t.dueDate||t.done) return false; return t.dueDate === new Date().toISOString().split('T')[0]; }
+
+    // ================= TEACHER SIDE =================
+    async function loadStudents(){
+      const res = await fetch(`${BASE}/students`, {headers: authHeaders()});
+      const students = await res.json();
+      renderStudentList(students);
+    }
+
+    async function searchStudents(){
+      const q = document.getElementById('searchInput').value.trim();
+      const url = q ? `${BASE}/students/search?name=${encodeURIComponent(q)}` : `${BASE}/students`;
+      const res = await fetch(url, {headers: authHeaders()});
+      const students = await res.json();
+      renderStudentList(students);
+    }
+
+    function renderStudentList(students){
+      const list = document.getElementById('studentList');
+      if(students.length===0){ list.innerHTML='<div style="color:#5a5a7e;font-size:0.8rem;padding:0.5rem;">No students found.</div>'; return; }
+      list.innerHTML = students.map(s=>{
+        const pending = (s.tasks||[]).filter(t=>!t.done).length;
+        const initials = s.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        return `<div class="student-item ${s.id===currentStudentId?'active':''}" onclick="selectStudent(${s.id}, '${s.name.replace(/'/g,"\\'")}')">
+          <div class="avatar">${initials}</div><span class="student-name">${s.name}</span>
+          ${pending>0?`<span class="pending-badge">${pending}</span>`:''}
+        </div>`;
+      }).join('');
+    }
+
+    async function createStudent(){
+      const name = document.getElementById('newStudentName').value.trim();
+      const username = document.getElementById('newStudentUsername').value.trim();
+      const password = document.getElementById('newStudentPassword').value.trim();
+      const studentClass = document.getElementById('newStudentClass').value.trim();
+      if(!name||!username||!password) return showMsg('studentMsg','Fill in name, username, and password.', true);
+
+      const res = await fetch(`${BASE}/students`, {method:'POST', headers:authHeaders(), body:JSON.stringify({name,username,password,studentClass})});
+      const student = await res.json();
+      if(!res.ok){ showMsg('studentMsg', student.error||'Could not create student.', true); return; }
+
+      ['newStudentName','newStudentUsername','newStudentPassword','newStudentClass'].forEach(id=>document.getElementById(id).value='');
+      showMsg('studentMsg', `"${student.name}" added!`);
+      await loadStudents();
+      selectStudent(student.id, student.name);
+    }
+
+    function selectStudent(id,name){
+      currentStudentId=id; currentStudentName=name;
+      document.getElementById('noSelection').classList.add('hidden');
+      document.getElementById('taskPanel').classList.remove('hidden');
+      document.getElementById('topbarTitle').textContent = name;
+      document.getElementById('topbarSub').textContent = "Student tasks";
+      loadStudents();
+      loadTasks();
+    }
+
+    async function loadTasks(){
+      const res = await fetch(`${BASE}/students/${currentStudentId}/tasks`, {headers: authHeaders()});
+      allTasks = await res.json();
+      renderTeacherTasks();
+    }
+
+    function setFilter(f,btn){ currentFilter=f; document.querySelectorAll('#taskPanel .filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderTeacherTasks(); }
+
+    function renderTeacherTasks(){
+      let tasks=[...allTasks];
+      if(currentFilter==='pending') tasks=tasks.filter(t=>!t.done);
+      else if(currentFilter==='done') tasks=tasks.filter(t=>t.done);
+      else if(currentFilter==='HIGH') tasks=tasks.filter(t=>t.priority==='HIGH');
+      else if(currentFilter==='overdue') tasks=tasks.filter(t=>isOverdue(t));
+
+      const done=allTasks.filter(t=>t.done).length;
+      const overdue=allTasks.filter(t=>isOverdue(t)).length;
+      document.getElementById('statTotal').textContent=allTasks.length;
+      document.getElementById('statDone').textContent=done;
+      document.getElementById('statPending').textContent=allTasks.length-done;
+      document.getElementById('statOverdue').textContent=overdue;
+
+      const dueToday = allTasks.filter(t=>isDueToday(t));
+      document.getElementById('dueTodayBox').innerHTML = dueToday.length===0 ? '' : `
+        <div class="due-today-card"><h4>⏰ Due Today (${dueToday.length})</h4>
+        ${dueToday.map(t=>`<div class="due-today-item"><span>${t.title}</span><span>${t.priority}</span></div>`).join('')}
+        </div>`;
+
+      const list=document.getElementById('taskList');
+      if(tasks.length===0){ list.innerHTML='<div class="empty">No tasks to show.</div>'; return; }
+
+      list.innerHTML = tasks.map(t=>{
+        const over=isOverdue(t);
+        const dueTag = t.dueDate ? `<span class="tag ${over?'tag-overdue':'tag-due'}">${over?'⚠️ Overdue · ':'📅 '}${t.dueDate}</span>` : '';
+        return `<div class="task-card priority-${t.priority} ${t.done?'is-done':''}">
+          <div class="task-info">
+            <div class="task-title">${t.title}</div>
+            ${t.description?`<div class="task-desc">${t.description}</div>`:''}
+            <div class="task-meta">
+              <span class="tag tag-subject">${t.subject}</span>
+              <span class="tag tag-${t.priority}">${t.priority}</span>
+              ${t.done?'<span class="tag tag-done">✓ Done</span>':''}
+              ${dueTag}
+            </div>
+          </div>
+          <div class="task-actions">
+            <button class="btn-view" onclick="viewSubmissions(${t.id}, '${t.title.replace(/'/g,"\\'")}')">View Submission</button>
+            ${!t.done?`<button class="btn-done" onclick="markDone(${t.id})">✓ Done</button>`:''}
+            <button class="btn-del" onclick="deleteTask(${t.id})">Delete</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function addTask(){
+      const title=document.getElementById('taskTitle').value.trim();
+      if(!title) return showMsg('taskMsg','Enter a task title.', true);
+      const description=document.getElementById('taskDescription').value.trim();
+      const subject=document.getElementById('taskSubject').value;
+      const priority=document.getElementById('taskPriority').value;
+      const dueDate=document.getElementById('taskDueDate').value || null;
+
+      await fetch(`${BASE}/students/${currentStudentId}/tasks`, {method:'POST', headers:authHeaders(), body:JSON.stringify({title,description,subject,priority,dueDate})});
+
+      document.getElementById('taskTitle').value='';
+      document.getElementById('taskDescription').value='';
+      document.getElementById('taskDueDate').value='';
+      showMsg('taskMsg','Task added!');
+      loadTasks();
+    }
+
+    async function markDone(taskId){
+      await fetch(`${BASE}/students/${currentStudentId}/tasks/${taskId}/done`, {method:'PATCH', headers:authHeaders()});
+      loadTasks();
+    }
+
+    async function deleteTask(taskId){
+      if(!confirm('Delete this task?')) return;
+      await fetch(`${BASE}/students/${currentStudentId}/tasks/${taskId}`, {method:'DELETE', headers:authHeaders()});
+      loadTasks();
+    }
+
+    // ---- Submissions (teacher view) ----
+    async function viewSubmissions(taskId, taskTitle){
+      const res = await fetch(`${BASE}/tasks/${taskId}/submissions`, {headers:authHeaders()});
+      const subs = await res.json();
+      if(subs.length===0){ alert(`No submissions yet for "${taskTitle}".`); return; }
+      const s = subs[0];
+      gradingSubmissionId = s.id;
+      document.getElementById('gradeSubText').textContent = `${s.studentName}: "${s.content}"`;
+      document.getElementById('gradeScore').value = s.score || '';
+      document.getElementById('gradeFeedback').value = s.feedback || '';
+      document.getElementById('gradeModal').classList.remove('hidden');
+    }
+
+    function closeGradeModal(){ document.getElementById('gradeModal').classList.add('hidden'); gradingSubmissionId=null; }
+
+    async function saveGrade(){
+      const score = document.getElementById('gradeScore').value;
+      const feedback = document.getElementById('gradeFeedback').value;
+      await fetch(`${BASE}/submissions/${gradingSubmissionId}/grade`, {
+        method:'PATCH', headers:authHeaders(),
+        body: JSON.stringify({score: score?parseInt(score):null, feedback})
+      });
+      closeGradeModal();
+      alert('Grade saved!');
+    }
+
+    function showMsg(id,text,isErr){ const el=document.getElementById(id); el.textContent=text; el.className='msg'+(isErr?' err':''); setTimeout(()=>el.textContent='',3000); }
+
+    // ================= STUDENT SIDE =================
+    let studentTasks=[];
+
+    async function loadStudentTasks(){
+      const meRes = await fetch(`${BASE}/students/me`, {headers:authHeaders()});
+      const me = await meRes.json();
+      const res = await fetch(`${BASE}/students/${me.id}/tasks`, {headers:authHeaders()});
+      studentTasks = await res.json();
+
+      const subRes = await fetch(`${BASE}/student/submissions`, {headers:authHeaders()});
+      const submissions = await subRes.json();
+      studentTasks.forEach(t=>{ t._submission = submissions.find(s=>s.taskId===t.id) || null; });
+
+      renderStudentTasks();
+    }
+
+    function setStudentFilter(f,btn){ studentFilter=f; document.querySelectorAll('#studentApp .filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderStudentTasks(); }
+
+    function renderStudentTasks(){
+      let tasks=[...studentTasks];
+      if(studentFilter==='pending') tasks=tasks.filter(t=>!t.done);
+      else if(studentFilter==='done') tasks=tasks.filter(t=>t.done);
+      else if(studentFilter==='overdue') tasks=tasks.filter(t=>isOverdue(t));
+
+      const done=studentTasks.filter(t=>t.done).length;
+      const overdue=studentTasks.filter(t=>isOverdue(t)).length;
+      document.getElementById('sStatTotal').textContent=studentTasks.length;
+      document.getElementById('sStatDone').textContent=done;
+      document.getElementById('sStatPending').textContent=studentTasks.length-done;
+      document.getElementById('sStatOverdue').textContent=overdue;
+
+      const dueToday = studentTasks.filter(t=>isDueToday(t));
+      document.getElementById('sDueTodayBox').innerHTML = dueToday.length===0 ? '' : `
+        <div class="due-today-card"><h4>⏰ Due Today (${dueToday.length})</h4>
+        ${dueToday.map(t=>`<div class="due-today-item"><span>${t.title}</span><span>${t.priority}</span></div>`).join('')}
+        </div>`;
+
+      const list=document.getElementById('studentTaskList');
+      if(tasks.length===0){ list.innerHTML='<div class="empty">No tasks to show.</div>'; return; }
+
+      list.innerHTML = tasks.map(t=>{
+        const over=isOverdue(t);
+        const dueTag = t.dueDate ? `<span class="tag ${over?'tag-overdue':'tag-due'}">${over?'⚠️ Overdue · ':'📅 '}${t.dueDate}</span>` : '';
+        const sub = t._submission;
+
+        let submitHtml = '';
+        if (sub && sub.status === 'GRADED'){
+          submitHtml = `<div class="feedback-box">
+            <span class="score">Score: ${sub.score ?? '—'}/100</span><br/>
+            ${sub.feedback ? `<span>${sub.feedback}</span>` : '<span style="color:var(--muted)">No written feedback yet.</span>'}
+          </div>`;
+        } else {
+          submitHtml = `<div class="submit-box">
+            <textarea id="submitText-${t.id}" placeholder="Write your response here...">${sub ? sub.content : ''}</textarea>
+            <button class="btn-add" style="margin-top:0.5rem;" onclick="submitWork(${t.id})">${sub ? 'Resubmit' : 'Submit Work'}</button>
+            ${sub ? `<span class="tag tag-MEDIUM" style="margin-left:0.5rem;">${sub.status}</span>` : ''}
+          </div>`;
+        }
+
+        return `<div class="task-card priority-${t.priority} ${t.done?'is-done':''}" style="flex-direction:column;align-items:stretch;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;">
+            <div class="task-info">
+              <div class="task-title">${t.title}</div>
+              ${t.description?`<div class="task-desc">${t.description}</div>`:''}
+              <div class="task-meta">
+                <span class="tag tag-subject">${t.subject}</span>
+                <span class="tag tag-${t.priority}">${t.priority}</span>
+                ${t.done?'<span class="tag tag-done">✓ Done</span>':''}
+                ${dueTag}
+              </div>
+            </div>
+          </div>
+          ${submitHtml}
+        </div>`;
+      }).join('');
+    }
+
+    async function submitWork(taskId){
+      const content = document.getElementById(`submitText-${taskId}`).value.trim();
+      if(!content) return alert('Write something before submitting.');
+      await fetch(`${BASE}/tasks/${taskId}/submit`, {method:'POST', headers:authHeaders(), body:JSON.stringify({content})});
+      loadStudentTasks();
+    }
+</script>
+</body>
+</html>
